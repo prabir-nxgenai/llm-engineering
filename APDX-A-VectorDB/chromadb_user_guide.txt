@@ -1,0 +1,105 @@
+CHROMADB VECTOR DATABASE - USER GUIDE
+=====================================
+
+This guide explains how to use the ChromaDB web app (chromadb_gradio.py).
+The app stores text and documents in a vector database, lets you search them
+by meaning, and lets you list or delete what you have stored.
+
+
+1. BEFORE YOU START
+-------------------
+- Ollama must be running:                  ollama serve
+- The embedding model must be installed:   ollama pull nomic-embed-text
+- Start the app:                           python chromadb_gradio.py
+
+The app prints a local address (usually http://127.0.0.1:7860) and a public
+share link. Open either one in your browser.
+
+
+2. HOW IT WORKS
+---------------
+- Text is split into chunks of about 500 characters, with 100 characters of
+  overlap between neighbouring chunks.
+- Each chunk is turned into a vector (a list of numbers that represents its
+  meaning) by the nomic-embed-text model.
+- Each chunk is saved with three labels (metadata):
+    source - where it came from (a file path, or "manual_text" for typed text)
+    tag    - the label you gave it
+    id     - a unique ID shared by every chunk from the same upload
+- Data is saved to disk, so it is still there after you restart the app.
+
+
+3. THE TABS
+-----------
+
+Search
+   Type a question or topic into "Enter your query", then click "Search".
+   You get the 3 closest chunks. Each result shows the text, a score, and
+   its metadata. For this database, a LOWER score means a CLOSER match.
+   Search works by meaning, so the words do not have to match exactly.
+
+Add Text
+   1. Type or paste text into the large box.
+   2. Enter a tag, such as "science" or "meeting-notes".
+   3. Click "Add Text to Database".
+   The status box shows the document ID, the tag, the number of chunks, and a
+   preview. Copy the ID if you may want to delete this text later.
+
+Upload Files (PDF or TXT)
+   1. Choose one or more .pdf or .txt files.
+   2. For PDFs only, set "Start Page" and "End Page" (inclusive, starting at 1).
+      Only those pages are added. The default is pages 1 to 5.
+      If a number is outside the document, it is adjusted to fit.
+      Page settings are ignored for .txt files.
+   3. Enter a tag. It applies to every file in this upload.
+   4. Click "Add Files to Database".
+   Each file gets its own document ID, shown in the status box.
+
+Delete by ID
+   Enter a document ID and click "Delete by ID".
+   This removes every chunk that came from that one upload or text entry.
+
+List All
+   Click "List All Documents" to see stored chunks and their metadata.
+   At most 200 chunks are shown.
+
+List by Tag
+   Enter a tag and click "List Documents by Tag" to see only the chunks with
+   that tag. At most 200 chunks are shown.
+
+Delete by Tag
+   Enter a tag and click "Delete Documents by Tag".
+   This removes every chunk with that tag.
+
+Delete Database
+   Removes EVERYTHING in the database. This cannot be undone.
+   1. Type DELETE in the "Type DELETE to confirm" box.
+   2. Click "Delete Entire Database".
+   If you do not type DELETE exactly, nothing is deleted.
+   The database stays in place and is empty afterwards, so you can keep
+   adding documents.
+
+Deletes by ID, by tag, and the whole database are permanent.
+
+
+4. TIPS
+-------
+- Use a consistent set of tags (for example "medical", "legal", "notes").
+  Tags make it easy to list or delete related content later.
+- Keep the document ID from each status message. It is the only way to
+  delete that specific upload by ID.
+- Search returns chunks, not whole files, so one answer can be split across
+  several results.
+- If a search finds nothing useful, check that you have added documents and
+  that Ollama is running with nomic-embed-text available.
+
+
+5. IMPORTANT NOTES
+------------------
+- Deletes are permanent. Back up the database folder first if you need the data.
+- The database folder is set by persist_dir in chromadb_gradio.py. The default is
+  /home/prabir/dgx-book/APDX-1-VectorDB/chroma_data.
+  Change that line to store data somewhere else.
+- The app starts with a public share link (share=True). Anyone with that link
+  can view, add, and delete data. To allow local access only, remove
+  share=True from the last line of the script.

@@ -1,0 +1,32 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Notebook / tool caches
+.ipynb_checkpoints/
+.gradio/
+
+# Model weights and quantized models
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.gguf
+MODELS/
+unsloth_compiled_cache/
+
+# Data, databases and outputs
+chroma_db/
+chroma_data/
+datasets/
+DATA/
+outputs/
+medical-o1-reasoning-SFT/
+
+# Secrets
+.env
+*.env

@@ -1,0 +1,4 @@
+FROM ./DeepSeek-R1-Medical-FT-8b-16bts.Q4_k_M.gguf
+PARAMETER temperature 0.6
+PARAMETER top_p 0.9
+PARAMETER num_ctx 8192
