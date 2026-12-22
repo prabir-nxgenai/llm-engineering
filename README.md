@@ -1,5 +1,5 @@
-![goldcover](https://github.com/user-attachments/assets/d5b356c0-1f0f-4724-9680-07ebbccdca8d)
+# LLM Engineering and Agentic Development Handbook
 
+![LLM Engineering and Agentic Development Handbook front cover](front_cover.png)
 
-
-Look for the book on Amazon:  https://a.co/d/340EPnj
+Get the book on Amazon: https://www.amazon.com/dp/B0HWH9X4VB
